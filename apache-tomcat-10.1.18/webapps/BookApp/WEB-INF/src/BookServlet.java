@@ -16,14 +16,15 @@ public class BookServlet extends HttpServlet {
         String key = req.getParameter("key");
         
         try {
-            Class.forName("org.postgresql.Driver");
-            Connection con = DriverManager.getConnection(
-                "jdbc:postgresql://aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require&connectTimeout=10",
-                "postgres.cehurynoqzcbuogxcayv",
-                "Carpediem123&456"
-            );
+    Class.forName("org.postgresql.Driver");
 
-            String sql = "SELECT * FROM public.books WHERE title ILIKE ? OR author ILIKE ?";
+    Connection con = DriverManager.getConnection(
+        "jdbc:postgresql://aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require",
+        "postgres.dziayjrehiwgkqwgmgvi",
+        "ferdousikhatun"
+    );
+
+    String sql = "SELECT * FROM public.books WHERE title ILIKE ? OR author ILIKE ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, "%" + key + "%");
             ps.setString(2, "%" + key + "%");
@@ -42,8 +43,11 @@ public class BookServlet extends HttpServlet {
             }
             out.println("</table>");
             con.close();
-        } catch (Exception e) {
-            out.println("<p>Error: " + e + "</p>");
+        } catch (Exception e){
+    out.println("<h3>Error Details:</h3>");
+    out.println("<pre>");
+    e.printStackTrace(out);
+    out.println("</pre>");
+}
         }
     }
-}
